@@ -51,7 +51,8 @@ namespace StudentCabinetApp
                 this.selectionsBindingSource.EndEdit();
 
                 this.tableAdapterManager.UpdateAll(this.studentCabinetDBDataSet);
-                MessageBox.Show("Дані успішно збережено!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Дані успішно збережено!", "Успіх",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

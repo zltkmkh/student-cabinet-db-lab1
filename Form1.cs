@@ -101,7 +101,7 @@ namespace StudentCabinetApp
         }
 
         // Функція збереження внесених змін у базі даних
-        private void SaveAllData()
+        private bool SaveAllData()
         {
             try
             {
@@ -112,25 +112,24 @@ namespace StudentCabinetApp
 
                 // Оновлюємо дані у базі через менеджер адаптерів
                 this.tableAdapterManager.UpdateAll(this.studentCabinetDBDataSet);
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Не вдалося зберегти зміни: " + ex.Message,
                     "Помилка збереження", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
         // Збереження по кліку на іконку дискети в панелі навігації
         private void disciplinesBindingNavigatorSaveItem_Click(object sender, EventArgs e)
         {
-            SaveAllData();
-            MessageBox.Show("Дані успішно оновлено в базі!", "Збереження", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        // Автоматичне збереження під час закриття вікна програми
-        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            SaveAllData();
+            if (SaveAllData())
+            {
+                MessageBox.Show("Дані успішно оновлено в базі!", "Збереження",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         // Відкриття форми деталей (зв'язок 1:M)
@@ -141,8 +140,9 @@ namespace StudentCabinetApp
                 DetailsForm df = new DetailsForm();
                 df.ShowDialog();
 
-                // Оновлюємо дані в основній таблиці після закриття форми деталей
+                // Оновлюємо дані в усіх трьох таблицях після закриття форми деталей
                 this.disciplinesTableAdapter.Fill(this.studentCabinetDBDataSet.Disciplines);
+                this.studentsTableAdapter.Fill(this.studentCabinetDBDataSet.Students);
                 this.selectionsTableAdapter.Fill(this.studentCabinetDBDataSet.Selections);
             }
             catch (Exception ex)
