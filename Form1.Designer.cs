@@ -50,12 +50,11 @@
             this.bindingNavigatorSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.disciplinesBindingNavigatorSaveItem = new System.Windows.Forms.ToolStripButton();
             this.disciplinesDataGridView = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.studentidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sNPDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.groupnameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.courseyearDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.emailDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.studentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.selectionsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -66,6 +65,10 @@
             this.заявиНаВибірToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.оглядToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.деталіВиборуДисциплінToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.редакторЗапитівToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.змінитиСтудентаToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.додатиСтудентаToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.видалитиСтудентаToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.studentCabinetDBDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.disciplinesBindingSource)).BeginInit();
@@ -240,62 +243,55 @@
             this.disciplinesDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.disciplinesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.disciplinesDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3,
-            this.dataGridViewTextBoxColumn4,
-            this.dataGridViewTextBoxColumn5,
-            this.dataGridViewTextBoxColumn6});
-            this.disciplinesDataGridView.DataSource = this.disciplinesBindingSource;
+            this.studentidDataGridViewTextBoxColumn,
+            this.sNPDataGridViewTextBoxColumn,
+            this.groupnameDataGridViewTextBoxColumn,
+            this.courseyearDataGridViewTextBoxColumn,
+            this.emailDataGridViewTextBoxColumn});
+            this.disciplinesDataGridView.DataSource = this.studentsBindingSource;
             this.disciplinesDataGridView.Location = new System.Drawing.Point(12, 82);
             this.disciplinesDataGridView.Name = "disciplinesDataGridView";
             this.disciplinesDataGridView.RowHeadersWidth = 51;
             this.disciplinesDataGridView.RowTemplate.Height = 24;
+            this.disciplinesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.disciplinesDataGridView.Size = new System.Drawing.Size(928, 251);
             this.disciplinesDataGridView.TabIndex = 1;
             // 
-            // dataGridViewTextBoxColumn1
+            // studentidDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "discipline_id";
-            this.dataGridViewTextBoxColumn1.HeaderText = "discipline_id";
-            this.dataGridViewTextBoxColumn1.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.studentidDataGridViewTextBoxColumn.DataPropertyName = "student_id";
+            this.studentidDataGridViewTextBoxColumn.HeaderText = "student_id";
+            this.studentidDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.studentidDataGridViewTextBoxColumn.Name = "studentidDataGridViewTextBoxColumn";
+            this.studentidDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // dataGridViewTextBoxColumn2
+            // sNPDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn2.DataPropertyName = "title";
-            this.dataGridViewTextBoxColumn2.HeaderText = "title";
-            this.dataGridViewTextBoxColumn2.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.sNPDataGridViewTextBoxColumn.DataPropertyName = "SNP";
+            this.sNPDataGridViewTextBoxColumn.HeaderText = "SNP";
+            this.sNPDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.sNPDataGridViewTextBoxColumn.Name = "sNPDataGridViewTextBoxColumn";
             // 
-            // dataGridViewTextBoxColumn3
+            // groupnameDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn3.DataPropertyName = "teacher";
-            this.dataGridViewTextBoxColumn3.HeaderText = "teacher";
-            this.dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.groupnameDataGridViewTextBoxColumn.DataPropertyName = "group_name";
+            this.groupnameDataGridViewTextBoxColumn.HeaderText = "group_name";
+            this.groupnameDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.groupnameDataGridViewTextBoxColumn.Name = "groupnameDataGridViewTextBoxColumn";
             // 
-            // dataGridViewTextBoxColumn4
+            // courseyearDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn4.DataPropertyName = "credits";
-            this.dataGridViewTextBoxColumn4.HeaderText = "credits";
-            this.dataGridViewTextBoxColumn4.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            this.courseyearDataGridViewTextBoxColumn.DataPropertyName = "course_year";
+            this.courseyearDataGridViewTextBoxColumn.HeaderText = "course_year";
+            this.courseyearDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.courseyearDataGridViewTextBoxColumn.Name = "courseyearDataGridViewTextBoxColumn";
             // 
-            // dataGridViewTextBoxColumn5
+            // emailDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn5.DataPropertyName = "max_seats";
-            this.dataGridViewTextBoxColumn5.HeaderText = "max_seats";
-            this.dataGridViewTextBoxColumn5.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            // 
-            // dataGridViewTextBoxColumn6
-            // 
-            this.dataGridViewTextBoxColumn6.DataPropertyName = "department";
-            this.dataGridViewTextBoxColumn6.HeaderText = "department";
-            this.dataGridViewTextBoxColumn6.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            this.emailDataGridViewTextBoxColumn.DataPropertyName = "email";
+            this.emailDataGridViewTextBoxColumn.HeaderText = "email";
+            this.emailDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.emailDataGridViewTextBoxColumn.Name = "emailDataGridViewTextBoxColumn";
             // 
             // studentsBindingSource
             // 
@@ -362,7 +358,11 @@
             // оглядToolStripMenuItem
             // 
             this.оглядToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.деталіВиборуДисциплінToolStripMenuItem});
+            this.деталіВиборуДисциплінToolStripMenuItem,
+            this.редакторЗапитівToolStripMenuItem,
+            this.змінитиСтудентаToolStripMenuItem,
+            this.додатиСтудентаToolStripMenuItem,
+            this.видалитиСтудентаToolStripMenuItem});
             this.оглядToolStripMenuItem.Name = "оглядToolStripMenuItem";
             this.оглядToolStripMenuItem.Size = new System.Drawing.Size(67, 24);
             this.оглядToolStripMenuItem.Text = "Огляд:";
@@ -373,6 +373,34 @@
             this.деталіВиборуДисциплінToolStripMenuItem.Size = new System.Drawing.Size(267, 26);
             this.деталіВиборуДисциплінToolStripMenuItem.Text = "Деталі вибору дисциплін";
             this.деталіВиборуДисциплінToolStripMenuItem.Click += new System.EventHandler(this.деталіВиборуДисциплінToolStripMenuItem_Click);
+            // 
+            // редакторЗапитівToolStripMenuItem
+            // 
+            this.редакторЗапитівToolStripMenuItem.Name = "редакторЗапитівToolStripMenuItem";
+            this.редакторЗапитівToolStripMenuItem.Size = new System.Drawing.Size(267, 26);
+            this.редакторЗапитівToolStripMenuItem.Text = "Редактор запитів";
+            this.редакторЗапитівToolStripMenuItem.Click += new System.EventHandler(this.редакторЗапитівToolStripMenuItem_Click);
+            // 
+            // змінитиСтудентаToolStripMenuItem
+            // 
+            this.змінитиСтудентаToolStripMenuItem.Name = "змінитиСтудентаToolStripMenuItem";
+            this.змінитиСтудентаToolStripMenuItem.Size = new System.Drawing.Size(267, 26);
+            this.змінитиСтудентаToolStripMenuItem.Text = "Змінити студента";
+            this.змінитиСтудентаToolStripMenuItem.Click += new System.EventHandler(this.змінитиСтудентаToolStripMenuItem_Click);
+            // 
+            // додатиСтудентаToolStripMenuItem
+            // 
+            this.додатиСтудентаToolStripMenuItem.Name = "додатиСтудентаToolStripMenuItem";
+            this.додатиСтудентаToolStripMenuItem.Size = new System.Drawing.Size(267, 26);
+            this.додатиСтудентаToolStripMenuItem.Text = "Додати студента";
+            this.додатиСтудентаToolStripMenuItem.Click += new System.EventHandler(this.додатиСтудентаToolStripMenuItem_Click);
+            // 
+            // видалитиСтудентаToolStripMenuItem
+            // 
+            this.видалитиСтудентаToolStripMenuItem.Name = "видалитиСтудентаToolStripMenuItem";
+            this.видалитиСтудентаToolStripMenuItem.Size = new System.Drawing.Size(267, 26);
+            this.видалитиСтудентаToolStripMenuItem.Text = "Видалити студента";
+            this.видалитиСтудентаToolStripMenuItem.Click += new System.EventHandler(this.видалитиСтудентаToolStripMenuItem_Click);
             // 
             // label1
             // 
@@ -432,12 +460,6 @@
         private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator2;
         private System.Windows.Forms.ToolStripButton disciplinesBindingNavigatorSaveItem;
         private System.Windows.Forms.DataGridView disciplinesDataGridView;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private StudentCabinetDBDataSetTableAdapters.StudentsTableAdapter studentsTableAdapter;
         private System.Windows.Forms.BindingSource studentsBindingSource;
         private StudentCabinetDBDataSetTableAdapters.SelectionsTableAdapter selectionsTableAdapter;
@@ -451,6 +473,15 @@
         private System.Windows.Forms.ToolStripMenuItem оглядToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem деталіВиборуДисциплінToolStripMenuItem;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ToolStripMenuItem редакторЗапитівToolStripMenuItem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn studentidDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn sNPDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn groupnameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn courseyearDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn emailDataGridViewTextBoxColumn;
+        private System.Windows.Forms.ToolStripMenuItem змінитиСтудентаToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem додатиСтудентаToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem видалитиСтудентаToolStripMenuItem;
     }
 }
 

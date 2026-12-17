@@ -151,5 +151,106 @@ namespace StudentCabinetApp
                     "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void редакторЗапитівToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            QueryEdit qe = new QueryEdit();
+            qe.Show();
+        }
+
+        // Додати нового студента
+        private void додатиСтудентаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (EditForm dlg = new EditForm())
+            {
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    studentsTableAdapter.InsertQuery(
+                        dlg.SNP,
+                        dlg.GroupName,
+                        dlg.CourseYear,
+                        dlg.Email
+                    );
+
+                    studentsTableAdapter.Fill(studentCabinetDBDataSet.Students);
+                    studentCabinetDBDataSet.AcceptChanges();
+                }
+            }
+        }
+
+        // Змінити виділеного студента
+        private void змінитиСтудентаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (disciplinesDataGridView.CurrentRow == null || disciplinesDataGridView.CurrentRow.IsNewRow)
+                return;
+
+            var rowView = disciplinesDataGridView.CurrentRow.DataBoundItem as System.Data.DataRowView;
+            if (rowView == null)
+                return;
+
+            var row = (StudentCabinetDBDataSet.StudentsRow)rowView.Row;
+
+            int oldId = row.student_id;
+            string oldSnp = row.SNP;
+            string oldGroup = row.group_name;
+            int oldCourse = row.course_year;
+            string oldEmail = row.email;
+
+            using (EditForm dlg = new EditForm(oldSnp, oldGroup, oldCourse, oldEmail))
+            {
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    studentsTableAdapter.UpdateQuery(
+                        dlg.SNP,
+                        dlg.GroupName,
+                        dlg.CourseYear,
+                        dlg.Email,
+                        oldId,
+                        oldSnp,
+                        oldGroup,
+                        oldCourse,
+                        oldEmail,
+                        oldId
+                    );
+
+                    studentsTableAdapter.Fill(studentCabinetDBDataSet.Students);
+                    studentCabinetDBDataSet.AcceptChanges();
+                }
+            }
+        }
+
+        // Видалити виділеного студента
+        private void видалитиСтудентаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (disciplinesDataGridView.CurrentRow == null || disciplinesDataGridView.CurrentRow.IsNewRow)
+                return;
+
+            var rowView = disciplinesDataGridView.CurrentRow.DataBoundItem as System.Data.DataRowView;
+            if (rowView == null)
+                return;
+
+            var row = (StudentCabinetDBDataSet.StudentsRow)rowView.Row;
+
+            var confirm = MessageBox.Show(
+                $"Видалити запис студента «{row.SNP}»?",
+                "Підтвердження видалення",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm == DialogResult.Yes)
+            {
+                studentsTableAdapter.DeleteQuery(
+                    row.student_id,
+                    row.SNP,
+                    row.group_name,
+                    row.course_year,
+                    row.email
+                );
+
+                studentsTableAdapter.Fill(studentCabinetDBDataSet.Students);
+                studentCabinetDBDataSet.AcceptChanges();
+            }
+        }
     }
 }
