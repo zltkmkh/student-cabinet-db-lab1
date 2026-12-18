@@ -20,7 +20,7 @@ namespace StudentCabinetApp
                 this.studentsTableAdapter.Fill(this.studentCabinetDBDataSet.Students);
                 this.selectionsTableAdapter.Fill(this.studentCabinetDBDataSet.Selections);
 
-                // За замовчуванням одразу відкриваємо першу таблицю — Дисципліни
+                // За замовчуванням відкриваємо першу таблицю — Дисципліни
                 SwitchTable(disciplinesBindingSource, "Дисципліни");
             }
             catch (Exception ex)
@@ -47,7 +47,7 @@ namespace StudentCabinetApp
         // Перемикання таблиць з повним перестворенням стовпців
         private void SwitchTable(BindingSource bs, string title)
         {
-            // Скидаємо прив'язку та очищаємо старі стовпці від попередньої сутності
+            // Скидаємо прив'язку та очищаємо старі стовпці від попередніх даних
             disciplinesDataGridView.DataSource = null;
             disciplinesDataGridView.Columns.Clear();
             disciplinesDataGridView.AutoGenerateColumns = true;
@@ -57,7 +57,7 @@ namespace StudentCabinetApp
             disciplinesBindingNavigator.BindingSource = bs;
             label1.Text = title;
 
-            // Задаємо зрозумілі заголовки колонок українською мовою
+            // Задаємо заголовки колонок
             if (title == "Дисципліни")
             {
                 SetColHeader("discipline_id", "Код");
@@ -84,7 +84,7 @@ namespace StudentCabinetApp
                 SetColHeader("priority", "Пріоритет");
                 SetColHeader("status", "Статус");
             }
-        }        // Обробники пунктів меню для перемикання між сутностями
+        }        // Обробники пунктів меню для перемикання між даними таблицями
         private void дисципліниToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             SwitchTable(disciplinesBindingSource, "Дисципліни");
@@ -122,7 +122,7 @@ namespace StudentCabinetApp
             }
         }
 
-        // Збереження по кліку на іконку дискети в панелі навігації
+        // Збереження по кліку на кнопку в панелі навігації
         private void disciplinesBindingNavigatorSaveItem_Click(object sender, EventArgs e)
         {
             if (SaveAllData())

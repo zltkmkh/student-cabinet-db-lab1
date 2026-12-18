@@ -138,7 +138,7 @@
             this.disciplinesBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.disciplinesBindingNavigator.Name = "disciplinesBindingNavigator";
             this.disciplinesBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
-            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 27);
+            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 31);
             this.disciplinesBindingNavigator.TabIndex = 0;
             this.disciplinesBindingNavigator.Text = "bindingNavigator1";
             // 
@@ -148,7 +148,7 @@
             this.bindingNavigatorAddNewItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorAddNewItem.Image")));
             this.bindingNavigatorAddNewItem.Name = "bindingNavigatorAddNewItem";
             this.bindingNavigatorAddNewItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 24);
+            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 28);
             this.bindingNavigatorAddNewItem.Text = "Add new";
             // 
             // bindingNavigatorCountItem
@@ -306,9 +306,9 @@
             // menuStrip1
             // 
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Location = new System.Drawing.Point(0, 28);
+            this.menuStrip1.Location = new System.Drawing.Point(0, 30);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(952, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(952, 30);
             this.menuStrip1.TabIndex = 2;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -320,7 +320,7 @@
             this.оглядToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(952, 28);
+            this.menuStrip2.Size = new System.Drawing.Size(952, 30);
             this.menuStrip2.TabIndex = 3;
             this.menuStrip2.Text = "menuStrip2";
             // 
