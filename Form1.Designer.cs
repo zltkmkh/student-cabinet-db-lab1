@@ -70,6 +70,10 @@
             this.додатиСтудентаToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.видалитиСтудентаToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
+            this.searchButton = new System.Windows.Forms.Button();
+            this.applyFilterButton = new System.Windows.Forms.Button();
+            this.clearFilterButton = new System.Windows.Forms.Button();
+            this.searchTextBox = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.studentCabinetDBDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.disciplinesBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.disciplinesBindingNavigator)).BeginInit();
@@ -138,7 +142,7 @@
             this.disciplinesBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.disciplinesBindingNavigator.Name = "disciplinesBindingNavigator";
             this.disciplinesBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
-            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 31);
+            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 27);
             this.disciplinesBindingNavigator.TabIndex = 0;
             this.disciplinesBindingNavigator.Text = "bindingNavigator1";
             // 
@@ -148,7 +152,7 @@
             this.bindingNavigatorAddNewItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorAddNewItem.Image")));
             this.bindingNavigatorAddNewItem.Name = "bindingNavigatorAddNewItem";
             this.bindingNavigatorAddNewItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 28);
+            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 24);
             this.bindingNavigatorAddNewItem.Text = "Add new";
             // 
             // bindingNavigatorCountItem
@@ -249,7 +253,7 @@
             this.courseyearDataGridViewTextBoxColumn,
             this.emailDataGridViewTextBoxColumn});
             this.disciplinesDataGridView.DataSource = this.studentsBindingSource;
-            this.disciplinesDataGridView.Location = new System.Drawing.Point(12, 82);
+            this.disciplinesDataGridView.Location = new System.Drawing.Point(12, 214);
             this.disciplinesDataGridView.Name = "disciplinesDataGridView";
             this.disciplinesDataGridView.RowHeadersWidth = 51;
             this.disciplinesDataGridView.RowTemplate.Height = 24;
@@ -306,9 +310,9 @@
             // menuStrip1
             // 
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Location = new System.Drawing.Point(0, 30);
+            this.menuStrip1.Location = new System.Drawing.Point(0, 28);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(952, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(952, 24);
             this.menuStrip1.TabIndex = 2;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -320,7 +324,7 @@
             this.оглядToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(952, 30);
+            this.menuStrip2.Size = new System.Drawing.Size(952, 28);
             this.menuStrip2.TabIndex = 3;
             this.menuStrip2.Text = "menuStrip2";
             // 
@@ -411,11 +415,52 @@
             this.label1.TabIndex = 4;
             this.label1.Text = "Дисципліни";
             // 
+            // searchButton
+            // 
+            this.searchButton.Location = new System.Drawing.Point(391, 109);
+            this.searchButton.Name = "searchButton";
+            this.searchButton.Size = new System.Drawing.Size(75, 23);
+            this.searchButton.TabIndex = 5;
+            this.searchButton.Text = "Пошук";
+            this.searchButton.UseVisualStyleBackColor = true;
+            this.searchButton.Click += new System.EventHandler(this.searchButton_Click);
+            // 
+            // applyFilterButton
+            // 
+            this.applyFilterButton.Location = new System.Drawing.Point(19, 153);
+            this.applyFilterButton.Name = "applyFilterButton";
+            this.applyFilterButton.Size = new System.Drawing.Size(154, 23);
+            this.applyFilterButton.TabIndex = 6;
+            this.applyFilterButton.Text = "Накласти фільтр";
+            this.applyFilterButton.UseVisualStyleBackColor = true;
+            this.applyFilterButton.Click += new System.EventHandler(this.applyFilterButton_Click);
+            // 
+            // clearFilterButton
+            // 
+            this.clearFilterButton.Location = new System.Drawing.Point(196, 153);
+            this.clearFilterButton.Name = "clearFilterButton";
+            this.clearFilterButton.Size = new System.Drawing.Size(150, 23);
+            this.clearFilterButton.TabIndex = 7;
+            this.clearFilterButton.Text = "Зняти фільтр";
+            this.clearFilterButton.UseVisualStyleBackColor = true;
+            this.clearFilterButton.Click += new System.EventHandler(this.clearFilterButton_Click);
+            // 
+            // searchTextBox
+            // 
+            this.searchTextBox.Location = new System.Drawing.Point(18, 109);
+            this.searchTextBox.Name = "searchTextBox";
+            this.searchTextBox.Size = new System.Drawing.Size(328, 22);
+            this.searchTextBox.TabIndex = 8;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(952, 477);
+            this.Controls.Add(this.searchTextBox);
+            this.Controls.Add(this.clearFilterButton);
+            this.Controls.Add(this.applyFilterButton);
+            this.Controls.Add(this.searchButton);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.disciplinesDataGridView);
             this.Controls.Add(this.disciplinesBindingNavigator);
@@ -482,6 +527,10 @@
         private System.Windows.Forms.ToolStripMenuItem змінитиСтудентаToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem додатиСтудентаToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem видалитиСтудентаToolStripMenuItem;
+        private System.Windows.Forms.Button searchButton;
+        private System.Windows.Forms.Button applyFilterButton;
+        private System.Windows.Forms.Button clearFilterButton;
+        private System.Windows.Forms.TextBox searchTextBox;
     }
 }
 

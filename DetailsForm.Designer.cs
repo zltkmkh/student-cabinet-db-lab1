@@ -191,7 +191,7 @@
             this.disciplinesBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.disciplinesBindingNavigator.Name = "disciplinesBindingNavigator";
             this.disciplinesBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
-            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 27);
+            this.disciplinesBindingNavigator.Size = new System.Drawing.Size(331, 31);
             this.disciplinesBindingNavigator.TabIndex = 0;
             this.disciplinesBindingNavigator.Text = "bindingNavigator1";
             // 
@@ -201,7 +201,7 @@
             this.bindingNavigatorAddNewItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorAddNewItem.Image")));
             this.bindingNavigatorAddNewItem.Name = "bindingNavigatorAddNewItem";
             this.bindingNavigatorAddNewItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 24);
+            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(29, 28);
             this.bindingNavigatorAddNewItem.Text = "Add new";
             // 
             // bindingNavigatorCountItem
@@ -304,7 +304,7 @@
             this.titleTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.disciplinesBindingSource, "title", true));
             this.titleTextBox.Location = new System.Drawing.Point(114, 66);
             this.titleTextBox.Name = "titleTextBox";
-            this.titleTextBox.Size = new System.Drawing.Size(100, 22);
+            this.titleTextBox.Size = new System.Drawing.Size(205, 22);
             this.titleTextBox.TabIndex = 4;
             // 
             // teacherTextBox
@@ -312,7 +312,7 @@
             this.teacherTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.disciplinesBindingSource, "teacher", true));
             this.teacherTextBox.Location = new System.Drawing.Point(114, 94);
             this.teacherTextBox.Name = "teacherTextBox";
-            this.teacherTextBox.Size = new System.Drawing.Size(100, 22);
+            this.teacherTextBox.Size = new System.Drawing.Size(205, 22);
             this.teacherTextBox.TabIndex = 6;
             // 
             // creditsTextBox
@@ -320,7 +320,7 @@
             this.creditsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.disciplinesBindingSource, "credits", true));
             this.creditsTextBox.Location = new System.Drawing.Point(114, 122);
             this.creditsTextBox.Name = "creditsTextBox";
-            this.creditsTextBox.Size = new System.Drawing.Size(100, 22);
+            this.creditsTextBox.Size = new System.Drawing.Size(205, 22);
             this.creditsTextBox.TabIndex = 8;
             // 
             // max_seatsTextBox
@@ -328,7 +328,7 @@
             this.max_seatsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.disciplinesBindingSource, "max_seats", true));
             this.max_seatsTextBox.Location = new System.Drawing.Point(114, 150);
             this.max_seatsTextBox.Name = "max_seatsTextBox";
-            this.max_seatsTextBox.Size = new System.Drawing.Size(100, 22);
+            this.max_seatsTextBox.Size = new System.Drawing.Size(205, 22);
             this.max_seatsTextBox.TabIndex = 10;
             // 
             // departmentTextBox
@@ -336,7 +336,7 @@
             this.departmentTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.disciplinesBindingSource, "department", true));
             this.departmentTextBox.Location = new System.Drawing.Point(114, 178);
             this.departmentTextBox.Name = "departmentTextBox";
-            this.departmentTextBox.Size = new System.Drawing.Size(100, 22);
+            this.departmentTextBox.Size = new System.Drawing.Size(205, 22);
             this.departmentTextBox.TabIndex = 12;
             // 
             // selectionsBindingSource
@@ -414,9 +414,9 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(20, 496);
+            this.button1.Location = new System.Drawing.Point(20, 480);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(148, 23);
+            this.button1.Size = new System.Drawing.Size(164, 39);
             this.button1.TabIndex = 14;
             this.button1.Text = "Підтвердити зміни";
             this.button1.UseVisualStyleBackColor = true;

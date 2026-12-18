@@ -58,6 +58,10 @@
     <Compile Include="EditForm.Designer.cs">
       <DependentUpon>EditForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="FilterDialogForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FilterModels.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
